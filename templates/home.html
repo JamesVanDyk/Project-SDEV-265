@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ivy Tech IT Ticketing System</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Ivy Tech Community College</h1>
+        <p>IT Support Services</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section class="welcome">
+            <h2>IT Ticketing System</h2>
+            <p>Welcome to the Ivy Tech IT Support Portal.</p>
+            <p>Submit, manage, and track technical support requests.</p>
+        </section>
+
+        <!-- Portal Options -->
+        <section class="portal-container">
+
+            <!-- Student Portal -->
+            <div class="portal-card">
+                <h2>Student Portal</h2>
+
+                <p>
+                    Submit IT support requests, view your tickets,
+                    and track their progress.
+                </p>
+
+                <a href="{% url 'studentpage' %}" class="login-button">
+                    Student Portal
+                </a>
+            </div>
+
+            <!-- IT Staff Portal -->
+            <div class="portal-card">
+                <h2>IT Staff Portal</h2>
+
+                <p>
+                    View, manage, update, and resolve
+                    IT support tickets.
+                </p>
+
+                <a href="{% url 'ticketboard' %}" class="login-button">
+                    IT Staff Portal
+                </a>
+            </div>
+
+        </section>
+
+        <section class="help-section">
+            <p>Need assistance? Contact IT Support.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Ivy Tech IT Ticketing System | Orange Team</p>
+    </footer>
+
+</body>
+</html>
