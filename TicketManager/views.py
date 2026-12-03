@@ -16,7 +16,6 @@ def submit_ticket(request):
             ticket = form.save(commit=False)
             ticket.StudentID = userID
             ticket.Status = 'Open'
-            ticket.Version = 0
             ticket.Time = timezone.now()
             ticket.resolving_staff_id = None
             ticket.save()

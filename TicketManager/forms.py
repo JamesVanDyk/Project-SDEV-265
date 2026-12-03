@@ -4,4 +4,4 @@ from django import forms
 class TicketForm(forms.ModelForm):
     class Meta:
         model = Ticket
-        fields = ['ID', 'Version', 'StudentID', 'Status', 'Category', 'Content', 'Time', 'ResolvingStaffID']
+        fields = ['StudentID', 'Status', 'Category', 'Content', 'ResolvingStaffID']
