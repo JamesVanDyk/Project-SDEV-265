@@ -7,6 +7,9 @@ from .models import Student
 def studentpage(request):
     return HttpResponse("Hello, this is the student page.")
 
+def loginpage(request):
+    return render(request, 'login.html')
+
 def submit_ticket(request):
     userID = get_object_or_404(Student, StudentID=request.user.student.StudentID)
 

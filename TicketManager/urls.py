@@ -21,6 +21,7 @@ from . import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('StudentPage/', views.studentpage, name='studentpage'),
+    path('login/', views.loginpage, name='loginpage'),
     path('StudentPage/SubmitTicket/', views.submit_ticket, name='submit_ticket'),
     path('ITBoard/', views.ticketboard, name='ticketboard'),
 ]
