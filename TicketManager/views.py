@@ -1,8 +1,8 @@
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404
-from .forms import TicketForm
 from django.utils import timezone
 from .models import Student
+from .forms import TicketForm
 
 def studentpage(request):
     return HttpResponse("Hello, this is the student page.")
@@ -23,3 +23,5 @@ def submit_ticket(request):
 
 def ticketboard(request):
     return HttpResponse("Welcome to the IT Board page.")
+def home(request):
+    return render(request, 'home.html')
