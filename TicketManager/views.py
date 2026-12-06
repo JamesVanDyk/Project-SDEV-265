@@ -1,13 +1,13 @@
-from django.http import HttpResponse
+#from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404
 from django.utils import timezone
 from .models import Student
 from .forms import TicketForm
 
 def studentpage(request):
-    return HttpResponse("Hello, this is the student page.")
+    return render(request, 'studentpage.html')
 
-def submit_ticket(request):
+def submitticket(request):
     userID = get_object_or_404(Student, StudentID=request.user.student.StudentID)
 
     if request.method == 'POST':
@@ -19,9 +19,10 @@ def submit_ticket(request):
             ticket.Time = timezone.now()
             ticket.resolving_staff_id = None
             ticket.save()
-    return HttpResponse("This is the ticket submission page.")
+    return render(request, 'submitticket.html', {'form': TicketForm()})
 
 def ticketboard(request):
-    return HttpResponse("Welcome to the IT Board page.")
+    return render(request, 'ticketboard.html')
+
 def home(request):
     return render(request, 'home.html')
