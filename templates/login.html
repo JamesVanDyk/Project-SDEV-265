@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivy Tech IT Support Portal</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+    <header class="header">
+        <h1>Ivy Tech Community College</h1>
+        <p>IT Support Services</p>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <h2>IT Support Portal</h2>
+            <p>Welcome to the Ivy Tech IT Support Portal. Please log in to access your account and IT support services.</p>
+        </section>
+
+        <section class="portal-container">
+            <div class="portal-card">
+                <h2>Login</h2>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="error-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <label for="username">Ivy Tech Username:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                    <button type="submit" class="login-button">Log In</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Ivy Tech Community College</p>
+    </footer>
+</body>
+</html>

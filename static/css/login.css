@@ -1,0 +1,49 @@
+/* Login page form styles (works alongside home.css) */
+
+.portal-card form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.portal-card label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333333;
+}
+
+.portal-card input[type="text"],
+.portal-card input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.portal-card input[type="text"]:focus,
+.portal-card input[type="password"]:focus {
+    outline: none;
+    border-color: #006648;
+    box-shadow: 0 0 0 2px rgba(0, 102, 72, 0.2);
+}
+
+/* Reuses the .login-button look from home.css, adds the missing pieces */
+.portal-card button.login-button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* Error message shown for a wrong username or password */
+.portal-card .error-message {
+    color: #b00020;
+    background-color: #fdecea;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
