@@ -1,0 +1,108 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | Ivy Tech</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ticketboard.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Ivy Tech IT Support Dashboard</h1>
+        <p>Ticket Details</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <ul>
+            <li><a href="{% url 'ticketboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'home' %}">Home</a></li>
+        </ul>
+    </nav>
+
+    <!-- Ticket Information -->
+    <main class="container">
+
+        <section class="ticket-section">
+            <h2>Support Ticket #{{ ticket.ID }}</h2>
+
+            <div class="ticket-details">
+
+                <p>
+                    <strong>Student Name:</strong>
+                    {{ ticket.StudentID.Name }}
+                </p>
+
+                <p>
+                    <strong>Student Email:</strong>
+                    {{ ticket.StudentID.Email }}
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ ticket.Category }}
+                </p>
+
+                <p>
+                    <strong>Date Submitted:</strong>
+                    {{ ticket.Time|date:"F j, Y, g:i A" }}
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    {{ ticket.Status }}
+                </p>
+
+                <!-- Update Ticket Status -->
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <label for="status">Update Ticket Status:</label>
+
+                    <select name="status" id="status">
+                        <option value="Open" {% if ticket.Status == "Open" %}selected{% endif %}>
+                            Open
+                        </option>
+
+                        <option value="In Progress" {% if ticket.Status == "In Progress" %}selected{% endif %}>
+                            In Progress
+                        </option>
+
+                        <option value="Resolved" {% if ticket.Status == "Resolved" %}selected{% endif %}>
+                            Resolved
+                        </option>
+                    </select>
+
+                    <button type="submit">Update Status</button>
+                </form>
+
+                <!-- Issue Description -->
+                <div>
+                    <h3>Issue Description</h3>
+                    <p>{{ ticket.Content|linebreaks }}</p>
+                </div>
+
+            </div>
+
+            <a href="{% url 'ticketboard' %}" class="login-button">
+                Back to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Ivy Tech Community College. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
