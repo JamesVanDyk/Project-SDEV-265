@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
-    <link rel="stylesheet" href="{% static 'css/studentpage.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/studentpage.css' %}?v=4">
     <title>Student Portal</title>
 </head>
 
@@ -109,9 +109,10 @@
                     <thead>
                         <tr>
                             <th>Ticket ID</th>
-                            <th>Subject</th>
+                            <th>Category</th>
                             <th>Date Submitted</th>
                             <th>Status</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
@@ -122,15 +123,21 @@
                 <td>{{ ticket.Category }}</td>
                 <td>{{ ticket.Time|date:"M d, Y" }}</td>
                 <td>{{ ticket.Status }}</td>
-            </tr>
+                <td>
+                    <a  href="{% url 'student_ticket_detail' ticket.ID %}"
+                        class="view-details-btn">
+                        View Details
+                    </a>
+            </td>
+        </tr>
         {% empty %}
             <tr>
-                <td colspan="4">
+                <td colspan="5">
                     No tickets have been submitted yet.
         </td>
     </tr>
     {% endfor %}
-</tbody>>
+</tbody>
                 </table>
             </div>
 
@@ -147,3 +154,4 @@
 
 </body>
 </html>
+

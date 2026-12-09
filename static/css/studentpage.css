@@ -248,3 +248,34 @@ body {
     background-color: #e0e0e0;
 }
 }
+/* View Details button */
+.recent-tickets a.view-details-btn {
+    display: inline-block;
+    background-color: #006648;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.recent-tickets a.view-details-btn:hover {
+    background-color: #004b35;
+    color: white;
+}
+/* View Details button */
+.view-details-btn {
+    display: inline-block;
+    background-color: #006648;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.view-details-btn:hover {
+    background-color: #004b35;
+}

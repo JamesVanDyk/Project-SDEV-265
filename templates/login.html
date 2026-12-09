@@ -27,7 +27,7 @@
 
                 {% if messages %}
                     {% for message in messages %}
-                        <p class="error-message">{{ message }}</p>
+                        <p class="{{ message.tags }}-message">{{ message }}</p>
                     {% endfor %}
                 {% endif %}
 
@@ -35,8 +35,7 @@
                     {% csrf_token %}
 
                     <label for="username">Ivy Tech Email Address:</label>
-                    <input type="email" id="username" name="username"
-                            placeholder="Enter your school email" required>
+                    <input type="email" id="username" name="username" placeholder="Enter your Ivy Tech email address" required>
 
                     <label for="password">Password:</label>
                     <input type="password" id="password" name="password" placeholder="Enter your password" required>
