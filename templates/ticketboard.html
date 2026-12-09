@@ -1,0 +1,117 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Staff Dashboard | Ivy Tech</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ticketboard.css' %}">
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
+    <header class="header">
+        <h1>Ivy Tech IT Support Dashboard</h1>
+        <p>Welcome to the IT Staff Portal</p>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="dashboard-nav">
+        <ul>
+            <li><a href="{% url 'ticketboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li>
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">Log Out</button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="container">
+
+        <!-- Dashboard Overview -->
+        <section class="dashboard-overview">
+            <h2>Dashboard Overview</h2>
+            <p>Monitor and manage student IT support requests.</p>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+                    <h3>Open Tickets</h3>
+                    <p>{{ open_tickets }}</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>In Progress</h3>
+                    <p>{{ in_progress_tickets }}</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolved Tickets</h3>
+                    <p>{{ resolved_tickets }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Recent Support Tickets -->
+        <section class="ticket-section">
+            <h2>Recent Support Tickets</h2>
+            <p>View and manage student IT support requests.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ticket in tickets %}
+                        <tr>
+                            <td>{{ ticket.ID }}</td>
+                            <td>{{ ticket.StudentID.Name }}</td>
+                            <td>{{ ticket.Category }}</td>
+                            <td>{{ ticket.Time|date:"F j, Y" }}</td>
+                            <td>{{ ticket.Status }}</td>
+                            <td>
+                                <a href="{% url 'ticket_detail' ticket_id=ticket.ID %}">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6">
+                                No support tickets have been submitted yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Ivy Tech Community College. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

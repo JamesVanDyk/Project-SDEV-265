@@ -16,3 +16,6 @@ db.sqlite3
 
 # Testing cache
 .pytest_cache/
+
+__pycache__/
+*.pyc
