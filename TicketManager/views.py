@@ -1,15 +1,29 @@
 #from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils import timezone
-from .models import Student
+from .models import Student, Ticket
 from .forms import TicketForm
 
-
+from django.views.decorators.http import require_POST
+@login_required(login_url='loginpage')
 def studentpage(request):
-    return render(request, 'studentpage.html')
+    student = get_object_or_404(Student, user=request.user)
 
+    tickets = Ticket.objects.filter(
+        StudentID=student
+    ).order_by('-Time')
+
+    context = {
+        'tickets': tickets,
+        'open_count': tickets.filter(Status='Open').count(),
+        'in_progress_count': tickets.filter(Status='In Progress').count(),
+        'resolved_count': tickets.filter(Status='Resolved').count(),
+    }
+
+    return render(request, 'studentpage.html', context)
 def loginpage(request):
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -27,6 +41,13 @@ def loginpage(request):
             messages.error(request, 'Invalid username or password.')
     return render(request, 'login.html')
 
+@require_POST
+def logoutpage(request):
+    logout(request)
+    return redirect('loginpage')
+
+
+@login_required(login_url='loginpage')
 def submitticket(request):
     userID = get_object_or_404(Student, StudentID=request.user.student.StudentID)
 

@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
-    <link rel="stylesheet" href="{% static 'css/studentpage.css' %}">
-
+    <link rel="stylesheet" href="{% static 'css/studentpage.css' %}?v=3">
     <title>Student Portal</title>
 </head>
 
@@ -25,6 +24,10 @@
         <a href="{% url 'studentpage' %}">Dashboard</a>
         <a href="{% url 'submitticket' %}">Submit Ticket</a>
         <a href="#recent-tickets">My Tickets</a>
+        <form method="POST" action="{% url 'logoutpage' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
     </nav>
 
     <!-- Main Content -->
@@ -79,17 +82,17 @@
             <div class="status-container">
 
                 <div class="status-card">
-                    <h3 class="open-status">0</h3>
+                    <h3 class="open-status">{{ open_count }}</h3>
                     <p>Open</p>
                 </div>
 
                 <div class="status-card">
-                    <h3 class="progress-status">0</h3>
+                    <h3 class="progress-status">{{ in_progress_count }}</h3>
                     <p>In Progress</p>
                 </div>
 
                 <div class="status-card">
-                    <h3 class="resolved-status">0</h3>
+                    <h3 class="resolved-status">{{ resolved_count }}</h3>
                     <p>Resolved</p>
                 </div>
 
@@ -112,13 +115,22 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td colspan="4">
-                                Ticket history is not connected yet.
-                            </td>
-                        </tr>
-                    </tbody>
+    <tbody>
+        {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.ID }}</td>
+                <td>{{ ticket.Category }}</td>
+                <td>{{ ticket.Time|date:"M d, Y" }}</td>
+                <td>{{ ticket.Status }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">
+                    No tickets have been submitted yet.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>>
                 </table>
             </div>
 

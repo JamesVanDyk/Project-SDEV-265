@@ -226,4 +226,25 @@ body {
     .welcome-section h1 {
         font-size: 28px;
     }
+/* Logout button styling */
+
+.student-nav .logout-form {
+    margin-left: auto;
+    margin-bottom: 0;
+}
+
+.logout-button {
+    background-color: white;
+    color: #006348;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: #e0e0e0;
+}
 }

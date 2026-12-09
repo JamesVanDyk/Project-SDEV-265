@@ -12,7 +12,7 @@
     color: #333333;
 }
 
-.portal-card input[type="text"],
+.portal-card input[type="email"],
 .portal-card input[type="password"] {
     width: 100%;
     padding: 12px;
@@ -22,7 +22,7 @@
     font-size: 16px;
 }
 
-.portal-card input[type="text"]:focus,
+.portal-card input[type="email"]:focus,
 .portal-card input[type="password"]:focus {
     outline: none;
     border-color: #006648;
