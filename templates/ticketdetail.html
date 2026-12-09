@@ -32,6 +32,11 @@
 
         <section class="ticket-section">
             <h2>Support Ticket #{{ ticket.ID }}</h2>
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="{{ message.tags }}-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
 
             <div class="ticket-details">
 

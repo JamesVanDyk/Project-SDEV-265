@@ -303,3 +303,12 @@ body {
         padding: 0 15px;
     }
 }
+/* Ticket status success message */
+.ticket-section .success-message {
+    background-color: #e8f5e9;
+    color: #006648;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
