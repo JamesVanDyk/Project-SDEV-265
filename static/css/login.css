@@ -58,3 +58,24 @@
     margin-bottom: 20px;
     font-size: 14px;
 }
+
+
+/* Error messages */
+.portal-card .error-message {
+    color: #b00020;
+    background-color: #fdecea;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Success messages */
+.portal-card .success-message {
+    color: #006648;
+    background-color: #e8f5e9;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}

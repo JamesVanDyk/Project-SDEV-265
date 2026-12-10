@@ -1,0 +1,281 @@
+/* General Page Styling */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+.student-header {
+    background-color: #006348;
+    color: white;
+    padding: 25px 40px;
+}
+
+.student-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.student-header p {
+    margin: 8px 0 0;
+}
+
+/* Navigation */
+
+.student-nav {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: #004b35;
+    padding: 15px 40px;
+    gap: 30px;
+}
+
+.student-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.student-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main Container */
+
+.student-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    flex: 1;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.welcome-section h1 {
+    color: #006348;
+    font-size: 36px;
+}
+
+.welcome-section h2 {
+    color: #333;
+}
+
+.welcome-section p {
+    color: #555;
+}
+
+/* Student Services */
+
+.student-services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.service-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.service-card h2 {
+    color: #006348;
+}
+
+.service-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Buttons */
+
+.student-button {
+    display: inline-block;
+    background-color: #006348;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.student-button:hover {
+    background-color: #004b35;
+}
+
+/* Ticket Overview */
+
+.ticket-overview {
+    margin-bottom: 35px;
+}
+
+.ticket-overview h2,
+.recent-tickets h2 {
+    color: #006348;
+}
+
+.status-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.status-card {
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.status-card h3 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.open-status {
+    color: #2563eb;
+}
+
+.progress-status {
+    color: #b7791f;
+}
+
+.resolved-status {
+    color: #16834b;
+}
+
+/* Recent Tickets */
+
+.recent-tickets {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.recent-tickets table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recent-tickets th,
+.recent-tickets td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.recent-tickets th {
+    background-color: #006348;
+    color: white;
+}
+
+/* Footer */
+
+.footer {
+    background-color: #004b35;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+/* Mobile Responsiveness */
+
+@media screen and (max-width: 768px) {
+
+    .student-services {
+        grid-template-columns: 1fr;
+    }
+
+    .status-container {
+        grid-template-columns: 1fr;
+    }
+
+    .student-nav {
+        justify-content: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .student-header {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+    }
+/* Logout button styling */
+
+.student-nav .logout-form {
+    margin-left: auto;
+    margin-bottom: 0;
+}
+
+.logout-button {
+    background-color: white;
+    color: #006348;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: #e0e0e0;
+}
+}
+/* View Details button */
+.recent-tickets a.view-details-btn {
+    display: inline-block;
+    background-color: #006648;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.recent-tickets a.view-details-btn:hover {
+    background-color: #004b35;
+    color: white;
+}
+/* View Details button */
+.view-details-btn {
+    display: inline-block;
+    background-color: #006648;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.view-details-btn:hover {
+    background-color: #004b35;
+}

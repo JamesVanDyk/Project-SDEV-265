@@ -4,13 +4,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/studentpage.css' %}?v=4">
     <title>Student Portal</title>
 </head>
+
 <body>
+    
+    <!-- Header -->
+    <header class="student-header">
+        <h1>Ivy Tech Community College</h1>
+        <p>IT Support Services</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="student-nav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'studentpage' %}">Dashboard</a>
+        <a href="{% url 'submitticket' %}">Submit Ticket</a>
+        <a href="#recent-tickets">My Tickets</a>
+        <form method="POST" action="{% url 'logoutpage' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="student-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1>Student Portal</h1>
+
+            {% if user.is_authenticated %}
+                <h2>Welcome, {{ user.username }}!</h2>
+            {% else %}
+                <h2>Welcome, Student!</h2>
+            {% endif %}
+
+            <p>Submit and manage your IT support requests.</p>
+        </section>
+
+        <!-- Student Services -->
+        <section class="student-services">
+
+            <div class="service-card">
+                <h2>Submit New Ticket</h2>
+                <p>
+                    Report a technical issue to the IT support team.
+                </p>
+
+                <a href="{% url 'submitticket' %}"
+                   class="student-button">
+                    Submit Ticket
+                </a>
+            </div>
+
+            <div class="service-card">
+                <h2>My Tickets</h2>
+                <p>
+                    View and track your existing IT support requests.
+                </p>
+
+                <a href="#recent-tickets"
+                   class="student-button">
+                    View Tickets
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Ticket Overview -->
+        <section class="ticket-overview">
+            <h2>Ticket Overview</h2>
+
+            <div class="status-container">
+
+                <div class="status-card">
+                    <h3 class="open-status">{{ open_count }}</h3>
+                    <p>Open</p>
+                </div>
+
+                <div class="status-card">
+                    <h3 class="progress-status">{{ in_progress_count }}</h3>
+                    <p>In Progress</p>
+                </div>
+
+                <div class="status-card">
+                    <h3 class="resolved-status">{{ resolved_count }}</h3>
+                    <p>Resolved</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Recent Tickets -->
+        <section class="recent-tickets" id="recent-tickets">
+
+            <h2>Recent Tickets</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Category</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+    <tbody>
+        {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.ID }}</td>
+                <td>{{ ticket.Category }}</td>
+                <td>{{ ticket.Time|date:"M d, Y" }}</td>
+                <td>{{ ticket.Status }}</td>
+                <td>
+                    <a  href="{% url 'student_ticket_detail' ticket.ID %}"
+                        class="view-details-btn">
+                        View Details
+                    </a>
+            </td>
+        </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5">
+                    No tickets have been submitted yet.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
-        <p>&copy; 2026 Ivy Tech IT Ticketing System | Orange Team</p>
+        <p>
+            &copy; 2026 Ivy Tech IT Ticketing System | Orange Team
+        </p>
     </footer>
+
 </body>
 </html>
+

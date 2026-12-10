@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ivy Tech IT Support Portal</title>
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
-    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}?v=3">
 </head>
 
 <body>
@@ -27,7 +27,7 @@
 
                 {% if messages %}
                     {% for message in messages %}
-                        <p class="error-message">{{ message }}</p>
+                        <p class="{{ message.tags }}-message">{{ message }}</p>
                     {% endfor %}
                 {% endif %}
 

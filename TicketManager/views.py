@@ -1,10 +1,10 @@
 
 from django.shortcuts import render, get_object_or_404, redirect
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth import get_user_model
+from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.decorators import user_passes_test
 from django.contrib import messages
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from .models import Student, Ticket
 from .forms import TicketForm
@@ -12,12 +12,16 @@ from .forms import TicketForm
 
 # Check whether the user belongs to the Students group
 def is_student(user):
-    return user.groups.filter(name='Students').exists()
+    return user.is_authenticated and user.groups.filter(
+        name='Students'
+    ).exists()
 
 
 # Check whether the user belongs to the IT Staff group
 def is_it_staff(user):
-    return user.groups.filter(name='IT Staff').exists()
+    return user.is_authenticated and user.groups.filter(
+        name='IT Staff'
+    ).exists()
 
 
 # Restrict access to student pages
@@ -34,13 +38,26 @@ staff_required = user_passes_test(
 )
 
 
-# Student page
+# Student dashboard
 @student_required
 def studentpage(request):
-    return render(request, 'studentpage.html')
+    student = get_object_or_404(Student, user=request.user)
+
+    tickets = Ticket.objects.filter(
+        StudentID=student
+    ).order_by('-Time')
+
+    context = {
+        'tickets': tickets,
+        'open_count': tickets.filter(Status='Open').count(),
+        'in_progress_count': tickets.filter(Status='In Progress').count(),
+        'resolved_count': tickets.filter(Status='Resolved').count(),
+    }
+
+    return render(request, 'studentpage.html', context)
 
 
-# Login page (email and password)
+# Login page
 def loginpage(request):
     if request.method == 'POST':
         email = request.POST.get('username', '').strip()
@@ -87,6 +104,40 @@ def loginpage(request):
     return render(request, 'login.html')
 
 
+# Logout for both students and IT staff
+@require_POST
+def logoutpage(request):
+    logout(request)
+
+    messages.success(
+        request,
+        'You have logged out successfully.'
+    )
+
+    return redirect('loginpage')
+
+
+# Student ticket details
+@student_required
+def student_ticket_detail(request, ticket_id):
+
+    student = get_object_or_404(
+        Student,
+        user=request.user
+    )
+
+    ticket = get_object_or_404(
+        Ticket,
+        ID=ticket_id,
+        StudentID=student
+    )
+
+    return render(
+        request,
+        'studentticketdetail.html',
+        {'ticket': ticket}
+    )
+
 # Student ticket submission
 @student_required
 def submitticket(request):
@@ -130,15 +181,15 @@ def ticketboard(request):
 
     tickets = Ticket.objects.all().order_by('-Time')
 
-    open_tickets = Ticket.objects.filter(
+    open_tickets = tickets.filter(
         Status='Open'
     ).count()
 
-    in_progress_tickets = Ticket.objects.filter(
+    in_progress_tickets = tickets.filter(
         Status='In Progress'
     ).count()
 
-    resolved_tickets = Ticket.objects.filter(
+    resolved_tickets = tickets.filter(
         Status='Resolved'
     ).count()
 
@@ -187,12 +238,3 @@ def ticket_detail(request, ticket_id):
 # Home page
 def home(request):
     return render(request, 'home.html')
-
-# Log out the current user
-def logout_view(request):
-    if request.method == 'POST':
-        logout(request)
-        messages.success(request, 'You have logged out successfully.')
-        return redirect('loginpage')
-
-    return redirect('home')
