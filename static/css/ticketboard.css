@@ -1,4 +1,4 @@
-
+```css
 /* =================================
    IT STAFF DASHBOARD
 ================================= */
@@ -194,7 +194,10 @@ body {
     background-color: #004c36;
 }
 
-/* Ticket Details Page */
+/* =================================
+   TICKET DETAILS PAGE
+================================= */
+
 .ticket-details {
     background-color: white;
     padding: 30px;
@@ -202,6 +205,9 @@ body {
     border-radius: 12px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     margin: 20px 0;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .ticket-details p {
@@ -215,9 +221,41 @@ body {
     margin: 25px 0 15px;
 }
 
-/* Footer */
-.footer {
-    margin-top: 50px;
+/* =================================
+   ISSUE DESCRIPTION BOX
+================================= */
+
+.issue-description {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f5f7f6;
+    border: 1px solid #dce5e0;
+    border-radius: 8px;
+}
+
+.issue-description h3 {
+    color: #006648;
+    margin: 0 0 15px;
+}
+
+.description-text {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
+    line-height: 1.7;
+}
+
+.description-text p {
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
 }
 
 /* =================================
@@ -271,10 +309,32 @@ body {
 }
 
 /* =================================
+   SUCCESS MESSAGE
+================================= */
+
+.ticket-section .success-message {
+    background-color: #e8f5e9;
+    color: #006648;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    margin-top: 50px;
+}
+
+/* =================================
    RESPONSIVE DESIGN
 ================================= */
 
 @media (max-width: 768px) {
+
     .header h1 {
         font-size: 23px;
     }
@@ -299,29 +359,61 @@ body {
         padding: 15px;
     }
 
+    .ticket-details {
+        padding: 20px;
+    }
+
     .container {
         padding: 0 15px;
     }
+
+    .issue-description {
+        padding: 15px;
+    }
 }
-/* Ticket status success message */
-.ticket-section .success-message {
-    background-color: #e8f5e9;
-    color: #006648;
-    padding: 12px 15px;
-    border-radius: 5px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-/* Prevent long ticket descriptions from overflowing */
+/* =================================
+   ISSUE DESCRIPTION - IT STAFF PAGE
+================================= */
+
 .ticket-details {
+    width: 100%;
     min-width: 0;
-    max-width: 100%;
     box-sizing: border-box;
-    overflow-wrap: anywhere;
-    word-break: break-word;
 }
 
-.ticket-details p {
-    white-space: pre-wrap;
+.issue-description {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 20px;
+    margin-top: 25px;
+    background-color: #f5f7f6;
+    border: 1px solid #dce5e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.issue-description h3 {
+    color: #006648;
+    margin: 0 0 15px;
+}
+
+.description-text {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     overflow-wrap: anywhere;
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.7;
+}
+
+.description-text p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }

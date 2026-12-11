@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -32,14 +31,18 @@
 
         <section class="ticket-section">
             <h2>Support Ticket #{{ ticket.ID }}</h2>
+
             {% if messages %}
                 {% for message in messages %}
-                    <p class="{{ message.tags }}-message">{{ message }}</p>
+                    <p class="{{ message.tags }}-message">
+                        {{ message }}
+                    </p>
                 {% endfor %}
             {% endif %}
 
             <div class="ticket-details">
 
+                <!-- Student Information -->
                 <p>
                     <strong>Student Name:</strong>
                     {{ ticket.StudentID.Name }}
@@ -89,13 +92,19 @@
                 </form>
 
                 <!-- Issue Description -->
-                <div>
+                <div class="issue-description">
+
                     <h3>Issue Description</h3>
-                    <p>{{ ticket.Content|linebreaks }}</p>
+
+                    <div class="description-text">
+                        {{ ticket.Content|linebreaks }}
+                    </div>
+
                 </div>
 
             </div>
 
+            <!-- Back to Dashboard -->
             <a href="{% url 'ticketboard' %}" class="login-button">
                 Back to Dashboard
             </a>
