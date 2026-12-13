@@ -1,0 +1,143 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f5;
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background-color: #006648;
+    color: white;
+    padding: 25px 40px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* Main content */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 0;
+    flex: 1;
+}
+
+/* Welcome section */
+.welcome {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.welcome h2 {
+    color: #006648;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Portal cards */
+.portal-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.portal-card {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 35px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.portal-card h2 {
+    color: #006648;
+    margin-bottom: 20px;
+}
+
+.portal-card p {
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex: 1;
+}
+
+/* Portal buttons */
+.login-button {
+    display: block;
+    background-color: #006648;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.login-button:hover {
+    background-color: #004c36;
+}
+
+.login-button:focus-visible {
+    outline: 3px solid #333333;
+    outline-offset: 3px;
+}
+
+/* Help section */
+.help-section {
+    text-align: center;
+    margin-top: 40px;
+    color: #555555;
+}
+
+/* Footer */
+.footer {
+    background-color: #004c36;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 768px) {
+    .portal-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .portal-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .header {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .welcome h2 {
+        font-size: 28px;
+    }
+}

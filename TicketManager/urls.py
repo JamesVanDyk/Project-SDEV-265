@@ -16,7 +16,17 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', views.home, name='home'),
+    path('StudentPage/', views.studentpage, name='studentpage'),
+    path('login/', views.loginpage, name='loginpage'),
+    path('logout/', views.logoutpage, name='logoutpage'),
+    path('logout/', views.logoutpage, name='logout'),
+    path('StudentPage/SubmitTicket/', views.submitticket, name='submitticket'),
+    path('StudentPage/ticket/<int:ticket_id>/', views.student_ticket_detail, name='student_ticket_detail'),
+    path('ITBoard/', views.ticketboard, name='ticketboard'),
+    path('ITBoard/ticket/<int:ticket_id>/', views.ticket_detail, name='ticket_detail'),
 ]

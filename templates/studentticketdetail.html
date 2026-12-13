@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Ticket Details | Ivy Tech</title>
+
+    <link rel="stylesheet" href="{% static 'css/studentticketdetail.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Ivy Tech Community College</h1>
+        <p>IT Support Services</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'studentpage' %}">Dashboard</a>
+        <a href="{% url 'submitticket' %}">Submit Ticket</a>
+        <a href="{% url 'studentpage' %}#recent-tickets">My Tickets</a>
+
+        <form method="POST" action="{% url 'logoutpage' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </nav>
+
+    <main class="ticket-container">
+
+        <h2>Support Ticket #{{ ticket.ID }}</h2>
+
+        <div class="ticket-details">
+
+            <p><strong>Student Name:</strong>
+                {{ ticket.StudentID.Name }}
+            </p>
+
+            <p><strong>Student Email:</strong>
+                {{ ticket.StudentID.Email }}
+            </p>
+
+            <p><strong>Category:</strong>
+                {{ ticket.Category }}
+            </p>
+
+            <p><strong>Date Submitted:</strong>
+                {{ ticket.Time|date:"F d, Y, g:i A" }}
+            </p>
+
+            <p><strong>Current Status:</strong>
+                {{ ticket.Status }}
+            </p>
+
+            <div class="issue-description">
+                <h3>Issue Description</h3>
+                <p>{{ ticket.Content }}</p>
+            </div>
+
+        </div>
+
+        <a href="{% url 'studentpage' %}#recent-tickets"
+           class="back-btn">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Ivy Tech Community College | IT Support Services</p>
+    </footer>
+
+</body>
+</html>

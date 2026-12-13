@@ -1,0 +1,440 @@
+
+/* =================================
+   GENERAL PAGE STYLING
+================================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f3;
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    background-color: #006348;
+    color: white;
+    padding: 25px 40px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: #e5f2ed;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.dashboard-nav {
+    background-color: #004b35;
+    padding: 15px 40px;
+    position: relative;
+}
+
+.dashboard-nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-nav a,
+.dashboard-nav .logout-button {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    transition: color 0.2s ease;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav .logout-button:hover {
+    color: #cce8dc;
+}
+
+/* Logout Form */
+
+.dashboard-nav li form {
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-nav .logout-button {
+    background-color: transparent;
+    border: 1px solid white;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.dashboard-nav .logout-button:hover {
+    background-color: white;
+    color: #006348;
+}
+
+/* Position Logout on the Right */
+
+.dashboard-nav ul li:last-child {
+    position: absolute;
+    right: 40px;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+/* =================================
+   DASHBOARD OVERVIEW
+================================= */
+
+.dashboard-overview {
+    margin-bottom: 35px;
+}
+
+.dashboard-overview h2,
+.ticket-section h2 {
+    color: #006348;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.dashboard-overview > p,
+.ticket-section > p {
+    color: #555555;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* =================================
+   STATISTICS CARDS
+================================= */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 25px;
+    min-width: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    color: #555555;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0 0 15px;
+}
+
+.stat-card p {
+    color: #006348;
+    font-size: 34px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* =================================
+   TICKET SECTION
+================================= */
+
+.ticket-section {
+    margin-bottom: 35px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* =================================
+   TICKET TABLE
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ticket-section table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.ticket-section th,
+.ticket-section td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #dddddd;
+}
+
+.ticket-section th {
+    background-color: #006348;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ticket-section td {
+    color: #444444;
+    font-size: 14px;
+}
+
+.ticket-section tbody tr:hover {
+    background-color: #f7faf8;
+}
+
+/* =================================
+   VIEW DETAILS BUTTON
+================================= */
+
+.ticket-section td a {
+    display: inline-block;
+    background-color: #006348;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.ticket-section td a:hover {
+    background-color: #004b35;
+}
+
+/* =================================
+   TICKET DETAILS PAGE
+================================= */
+
+.ticket-details {
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #e5eae7;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ticket-details p {
+    margin-bottom: 20px;
+    line-height: 1.7;
+    color: #444444;
+    overflow-wrap: anywhere;
+}
+
+.ticket-details h3 {
+    color: #006348;
+    margin: 25px 0 15px;
+}
+
+/* =================================
+   ISSUE DESCRIPTION BOX
+================================= */
+
+.issue-description {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f5f7f6;
+    border: 1px solid #dce5e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.issue-description h3 {
+    color: #006348;
+    margin: 0 0 15px;
+}
+
+.description-text {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.7;
+}
+
+.description-text p {
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* =================================
+   TICKET STATUS UPDATE FORM
+================================= */
+
+.ticket-details form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0 25px;
+}
+
+.ticket-details form label {
+    color: #004b35;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ticket-details form select {
+    padding: 10px 14px;
+    border: 1px solid #d5ddd8;
+    border-radius: 5px;
+    background-color: white;
+    color: #333333;
+    font-size: 14px;
+    min-width: 160px;
+    cursor: pointer;
+}
+
+.ticket-details form select:focus {
+    outline: none;
+    border-color: #006348;
+}
+
+.ticket-details form button {
+    padding: 10px 18px;
+    background-color: #006348;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.ticket-details form button:hover {
+    background-color: #004b35;
+}
+
+/* =================================
+   SUCCESS MESSAGE
+================================= */
+
+.ticket-section .success-message {
+    background-color: #e8f5e9;
+    color: #006648;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    background-color: #004b35;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .header {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-nav {
+        padding: 15px;
+    }
+
+    .dashboard-nav ul {
+        gap: 15px;
+    }
+
+    .dashboard-nav ul li:last-child {
+        position: static;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        width: auto;
+    }
+
+    .ticket-section {
+        padding: 20px;
+    }
+
+    .ticket-details {
+        padding: 20px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .issue-description {
+        padding: 15px;
+    }
+}
