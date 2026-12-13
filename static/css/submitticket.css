@@ -142,3 +142,13 @@
         flex-direction: column;
     }
 }
+.success-message {
+    background-color: #e8f5e9;
+    color: #006648;
+    border: 1px solid #b7dfc5;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}

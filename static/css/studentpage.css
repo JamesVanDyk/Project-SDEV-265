@@ -1,4 +1,7 @@
-/* General Page Styling */
+
+/* =================================
+   GENERAL PAGE STYLING
+================================= */
 
 body {
     margin: 0;
@@ -9,7 +12,9 @@ body {
     flex-direction: column;
 }
 
-/* Header */
+/* =================================
+   HEADER
+================================= */
 
 .student-header {
     background-color: #006348;
@@ -26,11 +31,16 @@ body {
     margin: 8px 0 0;
 }
 
-/* Navigation */
+/* =================================
+   NAVIGATION
+================================= */
 
 .student-nav {
     display: flex;
+    align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
+    position: relative;
     background-color: #004b35;
     padding: 15px 40px;
     gap: 30px;
@@ -40,13 +50,41 @@ body {
     color: white;
     text-decoration: none;
     font-weight: bold;
+    transition: color 0.2s ease;
 }
 
 .student-nav a:hover {
-    text-decoration: none;
+    color: #cce8dc;
 }
 
-/* Main Container */
+/* Logout Button */
+
+.student-nav .logout-form {
+    position: absolute;
+    right: 40px;
+    margin: 0;
+}
+
+.student-nav .logout-button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.student-nav .logout-button:hover {
+    background-color: white;
+    color: #006348;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
 
 .student-container {
     width: 90%;
@@ -55,7 +93,9 @@ body {
     flex: 1;
 }
 
-/* Welcome Section */
+/* =================================
+   WELCOME SECTION
+================================= */
 
 .welcome-section {
     text-align: center;
@@ -75,7 +115,9 @@ body {
     color: #555;
 }
 
-/* Student Services */
+/* =================================
+   STUDENT SERVICES
+================================= */
 
 .student-services {
     display: grid;
@@ -101,7 +143,9 @@ body {
     line-height: 1.6;
 }
 
-/* Buttons */
+/* =================================
+   BUTTONS
+================================= */
 
 .student-button {
     display: inline-block;
@@ -118,7 +162,9 @@ body {
     background-color: #004b35;
 }
 
-/* Ticket Overview */
+/* =================================
+   TICKET OVERVIEW
+================================= */
 
 .ticket-overview {
     margin-bottom: 35px;
@@ -160,7 +206,9 @@ body {
     color: #16834b;
 }
 
-/* Recent Tickets */
+/* =================================
+   RECENT TICKETS
+================================= */
 
 .recent-tickets {
     background-color: white;
@@ -190,7 +238,29 @@ body {
     color: white;
 }
 
-/* Footer */
+/* View Details Button */
+
+.recent-tickets a.view-details-btn,
+.view-details-btn {
+    display: inline-block;
+    background-color: #006648;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.recent-tickets a.view-details-btn:hover,
+.view-details-btn:hover {
+    background-color: #004b35;
+    color: white;
+}
+
+/* =================================
+   FOOTER
+================================= */
 
 .footer {
     background-color: #004b35;
@@ -200,9 +270,16 @@ body {
     margin-top: auto;
 }
 
-/* Mobile Responsiveness */
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
 
 @media screen and (max-width: 768px) {
+
+    .student-header {
+        text-align: center;
+        padding: 20px;
+    }
 
     .student-services {
         grid-template-columns: 1fr;
@@ -218,94 +295,47 @@ body {
         padding: 15px;
     }
 
-    .student-header {
-        text-align: center;
-        padding: 20px;
+    .student-nav .logout-form {
+        position: static;
+        margin: 5px 0 0;
     }
 
     .welcome-section h1 {
         font-size: 28px;
     }
-/* Logout button styling */
+}
+/* Header with Ivy Tech Logo */
 
-.student-nav .logout-form {
-    margin-left: auto;
-    margin-bottom: 0;
-}
-
-.logout-button {
-    background-color: white;
-    color: #006348;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.logout-button:hover {
-    background-color: #e0e0e0;
-}
-}
-/* View Details button */
-.recent-tickets a.view-details-btn {
-    display: inline-block;
-    background-color: #006648;
-    color: white;
-    padding: 9px 15px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.recent-tickets a.view-details-btn:hover {
-    background-color: #004b35;
-    color: white;
-}
-/* View Details button */
-.view-details-btn {
-    display: inline-block;
-    background-color: #006648;
-    color: white;
-    padding: 9px 15px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.view-details-btn:hover {
-    background-color: #004b35;
-}
-/* Navigation alignment */
-.student-nav {
+.header-content {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    gap: 20px;
 }
 
-/* Logout form positioning */
-.student-nav .logout-form {
+.ivytech-logo {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+.header-content h1 {
     margin: 0;
-    margin-left: auto;
 }
 
-/* Logout button styling */
-.student-nav .logout-button {
-    background-color: transparent;
-    color: white;
-    border: 1px solid white;
-    padding: 8px 20px;
-    border-radius: 5px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
+.header-content p {
+    margin-top: 8px;
 }
 
-/* Logout hover effect */
-.student-nav .logout-button:hover {
-    background-color: white;
-    color: #006648;
+/* Mobile */
+
+@media screen and (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .ivytech-logo {
+        width: 130px;
+    }
 }
