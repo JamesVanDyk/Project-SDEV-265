@@ -1,4 +1,8 @@
-/* General page styling */
+
+/* =================================
+   GENERAL PAGE STYLING
+================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -13,23 +17,46 @@ body {
     flex-direction: column;
 }
 
-/* Header */
-header {
+/* =================================
+   SHARED HEADER
+================================= */
+
+.header,
+.student-header {
     background-color: #006648;
     color: white;
-    padding: 25px 30px;
+    padding: 15px 30px;
 }
 
-header h1 {
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    width: 100%;
+}
+
+.ivytech-logo {
+    width: 90px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.header-text h1 {
     margin: 0;
     font-size: 28px;
 }
 
-header p {
-    margin: 8px 0 0;
+.header-text p {
+    margin: 5px 0 0;
+    font-size: 16px;
 }
 
-/* Navigation bar */
+/* =================================
+   NAVIGATION
+================================= */
+
 nav {
     background-color: #004b35;
     display: flex;
@@ -51,8 +78,7 @@ nav a:hover {
 
 /* Logout button */
 nav form {
-    margin: 0;
-    margin-left: auto;
+    margin: 0 0 0 auto;
 }
 
 .logout-btn {
@@ -71,7 +97,10 @@ nav form {
     color: #006648;
 }
 
-/* Main ticket container */
+/* =================================
+   MAIN TICKET CONTAINER
+================================= */
+
 .ticket-container {
     width: 90%;
     max-width: 1100px;
@@ -87,7 +116,10 @@ nav form {
     margin-top: 0;
 }
 
-/* Ticket information */
+/* =================================
+   TICKET INFORMATION
+================================= */
+
 .ticket-details {
     border: 1px solid #dce5df;
     border-radius: 10px;
@@ -116,7 +148,10 @@ nav form {
     white-space: pre-wrap;
 }
 
-/* Back to dashboard button */
+/* =================================
+   BACK TO DASHBOARD BUTTON
+================================= */
+
 .back-btn {
     display: inline-block;
     background-color: #006648;
@@ -131,7 +166,10 @@ nav form {
     background-color: #004b35;
 }
 
-/* Footer */
+/* =================================
+   FOOTER
+================================= */
+
 footer {
     background-color: #006648;
     color: white;
@@ -140,8 +178,36 @@ footer {
     margin-top: auto;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 600px) {
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    .header,
+    .student-header {
+        padding: 15px 20px;
+    }
+
+    .header-content {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .ivytech-logo {
+        width: 75px;
+        height: 50px;
+    }
+
+    .header-text h1 {
+        font-size: 22px;
+    }
+
+    .header-text p {
+        font-size: 14px;
+    }
+
     nav {
         gap: 15px;
         padding: 15px;

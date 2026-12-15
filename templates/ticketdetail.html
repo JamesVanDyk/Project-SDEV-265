@@ -1,28 +1,52 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Ticket Details | Ivy Tech</title>
 
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
-    <link rel="stylesheet" href="{% static 'css/ticketboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ticketboard.css' %}?v=3">
 </head>
 
 <body>
 
     <!-- Header -->
     <header class="header">
-        <h1>Ivy Tech IT Support Dashboard</h1>
-        <p>Ticket Details</p>
+        <div class="header-content">
+            <img src="{% static 'css/images/ivytechlogo.png' %}"
+                 alt="Ivy Tech Community College Logo"
+                 class="ivytech-logo">
+
+            <div class="header-text">
+                <h1>Ivy Tech Community College</h1>
+                <p>IT Support Services</p>
+            </div>
+        </div>
     </header>
 
     <!-- Navigation -->
     <nav class="dashboard-nav">
         <ul>
-            <li><a href="{% url 'ticketboard' %}">Dashboard</a></li>
-            <li><a href="{% url 'home' %}">Home</a></li>
+            <li>
+                <a href="{% url 'home' %}">Home</a>
+            </li>
+
+            <li>
+                <a href="{% url 'ticketboard' %}">Dashboard</a>
+            </li>
+
+            <li>
+                <form method="POST" action="{% url 'logoutpage' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+                </form>
+            </li>
         </ul>
     </nav>
 
@@ -30,8 +54,10 @@
     <main class="container">
 
         <section class="ticket-section">
+
             <h2>Support Ticket #{{ ticket.ID }}</h2>
 
+            <!-- Success and Error Messages -->
             {% if messages %}
                 {% for message in messages %}
                     <p class="{{ message.tags }}-message">
@@ -93,13 +119,11 @@
 
                 <!-- Issue Description -->
                 <div class="issue-description">
-
                     <h3>Issue Description</h3>
 
                     <div class="description-text">
                         {{ ticket.Content|linebreaks }}
                     </div>
-
                 </div>
 
             </div>
@@ -115,7 +139,9 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p>&copy; 2026 Ivy Tech Community College. All rights reserved.</p>
+        <p>
+            &copy; 2026 Ivy Tech IT Ticketing System | Orange Team
+        </p>
     </footer>
 
 </body>

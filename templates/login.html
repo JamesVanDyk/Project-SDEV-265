@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,49 +6,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ivy Tech IT Support Portal</title>
+
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/login.css' %}?v=3">
 </head>
 
 <body>
+
+    <!-- Header -->
     <header class="header">
-        <h1>Ivy Tech Community College</h1>
-        <p>IT Support Services</p>
+        <div class="header-content">
+            <img src="{% static 'css/images/ivytechlogo.png' %}"
+                alt="Ivy Tech Community College Logo"
+                class="ivytech-logo">
+
+            <div class="header-text">
+                <h1>Ivy Tech Community College</h1>
+                <p>IT Support Services</p>
+            </div>
+        </div>
     </header>
 
+    <!-- Main Content -->
     <main class="container">
+
         <section class="welcome">
             <h2>IT Support Portal</h2>
-            <p>Welcome to the Ivy Tech IT Support Portal. Please log in to access your account and IT support services.</p>
+            <p>
+                Welcome to the Ivy Tech IT Support Portal.
+                Please log in to access your account and IT support services.
+            </p>
         </section>
 
+        <!-- Login Section -->
         <section class="portal-container">
+
             <div class="portal-card">
                 <h2>Login</h2>
 
+                <!-- Display Messages -->
                 {% if messages %}
                     {% for message in messages %}
-                        <p class="{{ message.tags }}-message">{{ message }}</p>
+                        <p class="{{ message.tags }}-message">
+                            {{ message }}
+                        </p>
                     {% endfor %}
                 {% endif %}
 
+                <!-- Login Form -->
                 <form method="POST">
                     {% csrf_token %}
 
                     <label for="username">Ivy Tech Email Address:</label>
-                    <input type="email" id="username" name="username" placeholder="Enter your Ivy Tech email address" required>
+                    <input
+                        type="email"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your Ivy Tech email address"
+                        autocomplete="username"
+                        required
+                    >
 
                     <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
 
-                    <button type="submit" class="login-button">Log In</button>
+                    <button type="submit" class="login-button">
+                        Log In
+                    </button>
                 </form>
             </div>
+
         </section>
+
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
         <p>&copy; 2026 Ivy Tech Community College</p>
     </footer>
+
 </body>
 </html>

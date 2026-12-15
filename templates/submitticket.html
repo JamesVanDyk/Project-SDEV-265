@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,8 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Create New Ticket</title>
+    <title>Create New Ticket | Ivy Tech</title>
 
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/studentpage.css' %}">
     <link rel="stylesheet" href="{% static 'css/submitticket.css' %}?v=1">
 </head>
@@ -15,8 +17,16 @@
 
     <!-- Header -->
     <header class="student-header">
-        <h1>Ivy Tech Community College</h1>
-        <p>IT Support Services</p>
+        <div class="header-content">
+            <img src="{% static 'css/images/ivytechlogo.png' %}"
+                alt="Ivy Tech Community College Logo"
+                class="ivytech-logo">
+
+            <div class="header-text">
+                <h1>Ivy Tech Community College</h1>
+                <p>IT Support Services</p>
+            </div>
+        </div>
     </header>
 
     <!-- Navigation -->
@@ -35,11 +45,13 @@
     <!-- Main Content -->
     <main class="ticket-container">
 
+        <!-- Page Heading -->
         <section class="ticket-heading">
             <h1>Create New Ticket</h1>
             <p>Please provide details about your technical issue.</p>
         </section>
 
+        <!-- Ticket Form -->
         <section class="ticket-card">
 
             <!-- Success and Error Messages -->

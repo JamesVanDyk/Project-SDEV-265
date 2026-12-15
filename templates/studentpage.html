@@ -1,29 +1,31 @@
-<!DOCTYPE html>
+
 {% load static %}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Student Portal | Ivy Tech</title>
+
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/studentpage.css' %}?v=5">
-    <title>Student Portal</title>
 </head>
 
 <body>
-    
+
     <!-- Header -->
     <header class="student-header">
-    <div class="header-content">
-        <img src="{% static 'images/ivytechlogo.png' %}"
-             alt="Ivy Tech Community College Logo"
-             class="ivytech-logo">
+        <div class="header-content">
+            <img src="{% static 'css/images/ivytechlogo.png' %}"
+                alt="Ivy Tech Community College Logo"
+                class="ivytech-logo">
 
-        <div>
-            <h1>Ivy Tech Community College</h1>
-            <p>IT Support Services</p>
+            <div class="header-text">
+                <h1>Ivy Tech Community College</h1>
+                <p>IT Support Services</p>
+            </div>
         </div>
-    </div>
     </header>
 
     <!-- Navigation -->
@@ -32,6 +34,7 @@
         <a href="{% url 'studentpage' %}">Dashboard</a>
         <a href="{% url 'submitticket' %}">Submit Ticket</a>
         <a href="#recent-tickets">My Tickets</a>
+
         <form method="POST" action="{% url 'logoutpage' %}" class="logout-form">
             {% csrf_token %}
             <button type="submit" class="logout-button">Logout</button>
@@ -63,8 +66,7 @@
                     Report a technical issue to the IT support team.
                 </p>
 
-                <a href="{% url 'submitticket' %}"
-                   class="student-button">
+                <a href="{% url 'submitticket' %}" class="student-button">
                     Submit Ticket
                 </a>
             </div>
@@ -75,8 +77,7 @@
                     View and track your existing IT support requests.
                 </p>
 
-                <a href="#recent-tickets"
-                   class="student-button">
+                <a href="#recent-tickets" class="student-button">
                     View Tickets
                 </a>
             </div>
@@ -124,28 +125,29 @@
                         </tr>
                     </thead>
 
-    <tbody>
-        {% for ticket in tickets %}
-            <tr>
-                <td>{{ ticket.ID }}</td>
-                <td>{{ ticket.Category }}</td>
-                <td>{{ ticket.Time|date:"M d, Y" }}</td>
-                <td>{{ ticket.Status }}</td>
-                <td>
-                    <a  href="{% url 'student_ticket_detail' ticket.ID %}"
-                        class="view-details-btn">
-                        View Details
-                    </a>
-            </td>
-        </tr>
-        {% empty %}
-            <tr>
-                <td colspan="5">
-                    No tickets have been submitted yet.
-        </td>
-    </tr>
-    {% endfor %}
-</tbody>
+                    <tbody>
+                        {% for ticket in tickets %}
+                            <tr>
+                                <td>{{ ticket.ID }}</td>
+                                <td>{{ ticket.Category }}</td>
+                                <td>{{ ticket.Time|date:"M d, Y" }}</td>
+                                <td>{{ ticket.Status }}</td>
+                                <td>
+                                    <a href="{% url 'student_ticket_detail' ticket.ID %}"
+                                       class="view-details-btn">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    No tickets have been submitted yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
                 </table>
             </div>
 
@@ -162,4 +164,3 @@
 
 </body>
 </html>
-

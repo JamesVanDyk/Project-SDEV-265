@@ -1,5 +1,5 @@
-{% load static %}
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,54 +8,72 @@
 
     <title>Student Ticket Details | Ivy Tech</title>
 
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/studentticketdetail.css' %}">
 </head>
 
 <body>
 
-    <header>
-        <h1>Ivy Tech Community College</h1>
-        <p>IT Support Services</p>
+    <!-- Header -->
+    <header class="student-header">
+        <div class="header-content">
+            <img src="{% static 'css/images/ivytechlogo.png' %}"
+                alt="Ivy Tech Community College Logo"
+                class="ivytech-logo">
+
+            <div class="header-text">
+                <h1>Ivy Tech Community College</h1>
+                <p>IT Support Services</p>
+            </div>
+        </div>
     </header>
 
-    <nav>
+    <!-- Navigation -->
+    <nav class="student-nav">
         <a href="{% url 'home' %}">Home</a>
         <a href="{% url 'studentpage' %}">Dashboard</a>
         <a href="{% url 'submitticket' %}">Submit Ticket</a>
         <a href="{% url 'studentpage' %}#recent-tickets">My Tickets</a>
 
-        <form method="POST" action="{% url 'logoutpage' %}">
+        <form method="POST" action="{% url 'logoutpage' %}" class="logout-form">
             {% csrf_token %}
             <button type="submit" class="logout-btn">Logout</button>
         </form>
     </nav>
 
+    <!-- Main Content -->
     <main class="ticket-container">
 
         <h2>Support Ticket #{{ ticket.ID }}</h2>
 
         <div class="ticket-details">
 
-            <p><strong>Student Name:</strong>
+            <p>
+                <strong>Student Name:</strong>
                 {{ ticket.StudentID.Name }}
             </p>
 
-            <p><strong>Student Email:</strong>
+            <p>
+                <strong>Student Email:</strong>
                 {{ ticket.StudentID.Email }}
             </p>
 
-            <p><strong>Category:</strong>
+            <p>
+                <strong>Category:</strong>
                 {{ ticket.Category }}
             </p>
 
-            <p><strong>Date Submitted:</strong>
+            <p>
+                <strong>Date Submitted:</strong>
                 {{ ticket.Time|date:"F d, Y, g:i A" }}
             </p>
 
-            <p><strong>Current Status:</strong>
+            <p>
+                <strong>Current Status:</strong>
                 {{ ticket.Status }}
             </p>
 
+            <!-- Issue Description -->
             <div class="issue-description">
                 <h3>Issue Description</h3>
                 <p>{{ ticket.Content }}</p>
@@ -63,14 +81,15 @@
 
         </div>
 
-        <a href="{% url 'studentpage' %}#recent-tickets"
-           class="back-btn">
+        <!-- Back to Dashboard -->
+        <a href="{% url 'studentpage' %}#recent-tickets" class="back-btn">
             Back to Dashboard
         </a>
 
     </main>
 
-    <footer>
+    <!-- Footer -->
+    <footer class="footer">
         <p>Ivy Tech Community College | IT Support Services</p>
     </footer>
 

@@ -15,16 +15,37 @@ body {
     flex-direction: column;
 }
 
-/* Header */
-.header {
+/* Shared Header */
+.header,
+.student-header {
     background-color: #006648;
     color: white;
-    padding: 25px 40px;
+    padding: 15px 30px;
 }
 
-.header h1 {
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    width: 100%;
+}
+
+.ivytech-logo {
+    width: 90px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.header-text h1 {
     font-size: 28px;
-    margin-bottom: 8px;
+    margin: 0;
+}
+
+.header-text p {
+    font-size: 16px;
+    margin-top: 5px;
 }
 
 /* Main content */
@@ -122,6 +143,30 @@ body {
 
 /* Mobile responsive design */
 @media (max-width: 768px) {
+    .header,
+    .student-header {
+        padding: 15px 20px;
+    }
+
+    .header-content {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .ivytech-logo {
+        width: 75px;
+        height: 50px;
+    }
+
+    .header-text h1 {
+        font-size: 22px;
+    }
+
+    .header-text p {
+        font-size: 14px;
+    }
+
     .portal-container {
         flex-direction: column;
         align-items: center;
@@ -130,11 +175,6 @@ body {
     .portal-card {
         width: 100%;
         max-width: 400px;
-    }
-
-    .header {
-        text-align: center;
-        padding: 20px;
     }
 
     .welcome h2 {

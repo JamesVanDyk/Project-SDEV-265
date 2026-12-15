@@ -1,12 +1,18 @@
-/* Submit Ticket Page */
+
+/* =================================
+   SUBMIT TICKET PAGE
+================================= */
 
 .ticket-container {
+    width: 90%;
     max-width: 850px;
     margin: 40px auto;
     padding: 20px;
 }
 
-/* Page heading */
+/* =================================
+   PAGE HEADING
+================================= */
 
 .ticket-heading {
     text-align: center;
@@ -24,7 +30,9 @@
     font-size: 16px;
 }
 
-/* Ticket form card */
+/* =================================
+   TICKET FORM CARD
+================================= */
 
 .ticket-card {
     background-color: white;
@@ -33,7 +41,9 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Form fields */
+/* =================================
+   FORM FIELDS
+================================= */
 
 .form-group {
     margin-bottom: 25px;
@@ -73,7 +83,9 @@
     box-shadow: 0 0 0 2px rgba(0, 99, 72, 0.15);
 }
 
-/* Form buttons */
+/* =================================
+   FORM BUTTONS
+================================= */
 
 .form-buttons {
     display: flex;
@@ -113,7 +125,9 @@
     background-color: #dddddd;
 }
 
-/* Validation errors */
+/* =================================
+   VALIDATION ERRORS
+================================= */
 
 .errorlist {
     color: #b00020;
@@ -122,9 +136,27 @@
     padding-left: 20px;
 }
 
-/* Responsive design */
+/* =================================
+   SUCCESS MESSAGE
+================================= */
+
+.success-message {
+    background-color: #e8f5e9;
+    color: #006648;
+    border: 1px solid #b7dfc5;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 768px) {
+
     .ticket-container {
         margin: 20px auto;
         padding: 15px;
@@ -141,14 +173,4 @@
     .form-buttons {
         flex-direction: column;
     }
-}
-.success-message {
-    background-color: #e8f5e9;
-    color: #006648;
-    border: 1px solid #b7dfc5;
-    padding: 15px 20px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    font-weight: bold;
-    text-align: center;
 }

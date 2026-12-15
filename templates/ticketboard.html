@@ -16,8 +16,16 @@
 
     <!-- Header -->
     <header class="header">
-        <h1>Ivy Tech Community College</h1>
-        <p>IT Support Services</p>
+        <div class="header-content">
+            <img src="{% static 'css/images/ivytechlogo.png' %}"
+                alt="Ivy Tech Community College Logo"
+                class="ivytech-logo">
+
+            <div class="header-text">
+                <h1>Ivy Tech Community College</h1>
+                <p>IT Support Services</p>
+            </div>
+        </div>
     </header>
 
     <!-- Navigation -->
@@ -104,33 +112,33 @@
 
                         {% for ticket in tickets %}
 
-                        <tr>
-                            <td>{{ ticket.ID }}</td>
+                            <tr>
+                                <td>{{ ticket.ID }}</td>
 
-                            <td>{{ ticket.StudentID.Name }}</td>
+                                <td>{{ ticket.StudentID.Name }}</td>
 
-                            <td>{{ ticket.Category }}</td>
+                                <td>{{ ticket.Category }}</td>
 
-                            <td>
-                                {{ ticket.Time|date:"F j, Y" }}
-                            </td>
+                                <td>
+                                    {{ ticket.Time|date:"F j, Y" }}
+                                </td>
 
-                            <td>{{ ticket.Status }}</td>
+                                <td>{{ ticket.Status }}</td>
 
-                            <td>
-                                <a href="{% url 'ticket_detail' ticket_id=ticket.ID %}">
-                                    View Details
-                                </a>
-                            </td>
-                        </tr>
+                                <td>
+                                    <a href="{% url 'ticket_detail' ticket_id=ticket.ID %}">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
 
                         {% empty %}
 
-                        <tr>
-                            <td colspan="6">
-                                No support tickets have been submitted yet.
-                            </td>
-                        </tr>
+                            <tr>
+                                <td colspan="6">
+                                    No support tickets have been submitted yet.
+                                </td>
+                            </tr>
 
                         {% endfor %}
 
