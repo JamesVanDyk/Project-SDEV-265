@@ -9,7 +9,7 @@
     <title>IT Staff Dashboard | Ivy Tech</title>
 
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
-    <link rel="stylesheet" href="{% static 'css/ticketboard.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/ticketboard.css' %}?v=3">
 </head>
 
 <body>
@@ -18,8 +18,8 @@
     <header class="header">
         <div class="header-content">
             <img src="{% static 'css/images/ivytechlogo.png' %}"
-                alt="Ivy Tech Community College Logo"
-                class="ivytech-logo">
+                 alt="Ivy Tech Community College Logo"
+                 class="ivytech-logo">
 
             <div class="header-text">
                 <h1>Ivy Tech Community College</h1>
@@ -37,6 +37,18 @@
 
             <li>
                 <a href="{% url 'ticketboard' %}">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="{% url 'ticketboard' %}?status=Open">
+                    Open Tickets
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'ticketboard' %}?status=In%20Progress">
+                    In Progress
+                </a>
             </li>
 
             <li>
@@ -87,12 +99,47 @@
         <!-- Recent Support Tickets -->
         <section class="ticket-section">
 
-            <h2>Recent Support Tickets</h2>
+            {% if status_filter == 'Open' %}
 
-            <p>
-                View and manage student IT support requests.
-            </p>
+                <h2>Open Tickets</h2>
+                <p>Showing student support requests waiting for IT staff attention.</p>
 
+            {% elif status_filter == 'In Progress' %}
+
+                <h2>In Progress Tickets</h2>
+                <p>Showing student support requests currently being handled.</p>
+
+            {% else %}
+
+                <h2>Recent Support Tickets</h2>
+                <p>View and manage all student IT support requests.</p>
+
+            {% endif %}
+
+            <!-- Ticket Search -->
+            <form method="GET"
+                  action="{% url 'ticketboard' %}"
+                  class="ticket-search">
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search by Ticket ID or student name..."
+                    value="{{ search_query }}"
+                    aria-label="Search tickets by ticket ID or student name"
+                >
+
+                <button type="submit">Search</button>
+
+                {% if request.GET.q %}
+                    <a href="{% url 'ticketboard' %}" class="clear-search">
+                        Clear
+                    </a>
+                {% endif %}
+
+            </form>
+
+            <!-- Tickets Table -->
             <div class="table-container">
 
                 <table>
@@ -123,10 +170,22 @@
                                     {{ ticket.Time|date:"F j, Y" }}
                                 </td>
 
-                                <td>{{ ticket.Status }}</td>
+                                <td>
+                                    <span class="status-badge
+                                        {% if ticket.Status == 'Open' %}
+                                            status-open
+                                        {% elif ticket.Status == 'In Progress' %}
+                                            status-progress
+                                        {% elif ticket.Status == 'Resolved' %}
+                                            status-resolved
+                                        {% endif %}">
+                                        {{ ticket.Status }}
+                                    </span>
+                                </td>
 
                                 <td>
-                                    <a href="{% url 'ticket_detail' ticket_id=ticket.ID %}">
+                                    <a class="view-details-btn"
+                                       href="{% url 'ticket_detail' ticket_id=ticket.ID %}">
                                         View Details
                                     </a>
                                 </td>
@@ -135,8 +194,9 @@
                         {% empty %}
 
                             <tr>
-                                <td colspan="6">
-                                    No support tickets have been submitted yet.
+                                <td colspan="6" class="empty-state">
+                                    <strong>No support tickets found.</strong>
+                                    <p>New student requests will appear here.</p>
                                 </td>
                             </tr>
 

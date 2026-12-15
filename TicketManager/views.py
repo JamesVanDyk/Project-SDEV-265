@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import user_passes_test
 from django.contrib import messages
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-
+from django.db.models import Q
 from .models import Student, Ticket
 from .forms import TicketForm
 
@@ -175,21 +175,38 @@ def submitticket(request):
     )
 
 
+
 # IT staff dashboard
 @staff_required
 def ticketboard(request):
 
     tickets = Ticket.objects.all().order_by('-Time')
 
-    open_tickets = tickets.filter(
-        Status='Open'
-    ).count()
+    # Search functionality
+    search_query = request.GET.get('q', '').strip()
 
-    in_progress_tickets = tickets.filter(
+    if search_query:
+        search_filter = Q(StudentID__Name__icontains=search_query)
+
+        if search_query.isdigit():
+            search_filter |= Q(ID=int(search_query))
+
+        tickets = tickets.filter(search_filter)
+
+    # Filter tickets by status
+    status_filter = request.GET.get('status', '')
+
+    if status_filter in ['Open', 'In Progress']:
+        tickets = tickets.filter(Status=status_filter)
+
+    # Dashboard statistics (all tickets)
+    open_tickets = Ticket.objects.filter(Status='Open').count()
+
+    in_progress_tickets = Ticket.objects.filter(
         Status='In Progress'
     ).count()
 
-    resolved_tickets = tickets.filter(
+    resolved_tickets = Ticket.objects.filter(
         Status='Resolved'
     ).count()
 
@@ -198,13 +215,11 @@ def ticketboard(request):
         'open_tickets': open_tickets,
         'in_progress_tickets': in_progress_tickets,
         'resolved_tickets': resolved_tickets,
+        'search_query': search_query,
+        'status_filter': status_filter,
     }
 
-    return render(
-        request,
-        'ticketboard.html',
-        context
-    )
+    return render(request, 'ticketboard.html', context)
 
 
 # IT staff ticket details and status updates
@@ -217,15 +232,38 @@ def ticket_detail(request, ticket_id):
     )
 
     if request.method == 'POST':
-        new_status = request.POST.get('status')
 
-        if new_status in ['Open', 'In Progress', 'Resolved']:
+        new_status = request.POST.get('status')
+        staff_response = request.POST.get(
+            'staff_response', ''
+        ).strip()
+
+        if new_status not in ['Open', 'In Progress', 'Resolved']:
+
+            messages.error(
+                request,
+                'Invalid ticket status.'
+            )
+
+        elif new_status == 'Resolved' and not staff_response:
+
+            messages.error(
+                request,
+                'Please enter a message before resolving this ticket.'
+            )
+
+        else:
             ticket.Status = new_status
+
+            # Save the response if staff entered one
+            if staff_response:
+                ticket.StaffResponse = staff_response
+
             ticket.save()
 
             messages.success(
                 request,
-                'Ticket status updated successfully.'
+                'Ticket updated successfully.'
             )
 
     return render(

@@ -470,3 +470,113 @@ body {
         padding: 15px;
     }
 }
+.ticket-search {
+    margin: 15px 0 20px;
+}
+
+.ticket-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.ticket-search input {
+    padding: 10px 12px;
+    width: 450px;
+    max-width: 70%;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.ticket-search button {
+    padding: 10px 18px;
+    background-color: #006348;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ticket-search button:hover {
+    background-color: #004b35;
+}
+
+.ticket-search .clear-search {
+    margin-left: 10px;
+    color: #006348;
+    text-decoration: none;
+}
+/* =================================
+   IT STAFF RESPONSE
+================================= */
+
+.staff-response {
+    background-color: #ffffff;
+    border: 1px solid #d5e5dc;
+    border-left: 6px solid #006648;
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin: 30px 0;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.staff-response h3 {
+    color: #006648;
+    font-size: 21px;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8e4;
+}
+
+.staff-response .response-text {
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.8;
+    min-height: 60px;
+}
+.response-text {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.7;
+}
+/* =================================
+   STAFF RESPONSE TEXTAREA
+================================= */
+
+#staff_response {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    margin: 12px 0 20px;
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333333;
+
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+
+    resize: vertical;
+    outline: none;
+}
+
+#staff_response:focus {
+    border-color: #006648;
+    box-shadow: 0 0 0 3px rgba(0, 102, 72, 0.12);
+}
+
+#staff_response::placeholder {
+    color: #999999;
+}

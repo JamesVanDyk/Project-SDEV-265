@@ -76,8 +76,16 @@
             <!-- Issue Description -->
             <div class="issue-description">
                 <h3>Issue Description</h3>
-                <p>{{ ticket.Content }}</p>
+                <p>{{ ticket.Content|linebreaks }}</p>
             </div>
+
+            <!-- IT Staff Response -->
+            {% if ticket.StaffResponse %}
+                <div class="staff-response">
+                    <h3>IT Staff Response</h3>
+                    <p>{{ ticket.StaffResponse|linebreaks }}</p>
+                </div>
+            {% endif %}
 
         </div>
 

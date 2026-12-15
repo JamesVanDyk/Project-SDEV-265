@@ -40,6 +40,18 @@
             </li>
 
             <li>
+                <a href="{% url 'ticketboard' %}?status=Open">
+                    Open Tickets
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'ticketboard' %}?status=In%20Progress">
+                    In Progress
+                </a>
+            </li>
+
+            <li>
                 <form method="POST" action="{% url 'logoutpage' %}">
                     {% csrf_token %}
                     <button type="submit" class="logout-button">
@@ -93,8 +105,17 @@
                     <strong>Current Status:</strong>
                     {{ ticket.Status }}
                 </p>
+                
+                <!-- Issue Description -->
+                <div class="issue-description">
+                    <h3>Issue Description</h3>
 
-                <!-- Update Ticket Status -->
+                    <div class="description-text">
+                        {{ ticket.Content|linebreaks }}
+                    </div>
+                </div>
+
+                <!-- Update Ticket Status and Staff Response -->
                 <form method="POST">
                     {% csrf_token %}
 
@@ -114,17 +135,29 @@
                         </option>
                     </select>
 
+                    <label for="staff_response">Message to Student:</label>
+
+                    <textarea
+                        name="staff_response"
+                        id="staff_response"
+                        rows="5"
+                        placeholder="Write an update or explain the solution to the student..."
+                    ></textarea>
+
                     <button type="submit">Update Status</button>
                 </form>
 
-                <!-- Issue Description -->
-                <div class="issue-description">
-                    <h3>Issue Description</h3>
-
-                    <div class="description-text">
-                        {{ ticket.Content|linebreaks }}
+                <!-- Staff Response -->
+                {% if ticket.StaffResponse %}
+                    <div class="staff-response">
+                        <h3>Staff Response</h3>
+                        <div class="response-text">
+                            {{ ticket.StaffResponse|linebreaks }}
+                        </div>
                     </div>
-                </div>
+                {% endif %}
+
+                
 
             </div>
 

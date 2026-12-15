@@ -8,6 +8,7 @@ class Ticket(models.Model):
     Status = models.CharField(max_length=20)
     Category = models.CharField(max_length=50)
     Content = models.TextField(max_length=500)
+    StaffResponse = models.TextField(blank=True, null=True)
     Time = models.DateTimeField(auto_now_add=True)
     ResolvingStaffID = models.ForeignKey(
         'Staff',

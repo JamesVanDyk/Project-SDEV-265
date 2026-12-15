@@ -222,3 +222,33 @@ footer {
         padding: 15px;
     }
 }
+/* =================================
+   IT STAFF RESPONSE
+================================= */
+
+.staff-response {
+    background-color: #ffffff;
+    border: 1px solid #d5e5dc;
+    border-left: 6px solid #006648;
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin: 30px 0;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.staff-response h3 {
+    color: #006648;
+    font-size: 21px;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8e4;
+}
+
+.staff-response p {
+    color: #333333;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+}
